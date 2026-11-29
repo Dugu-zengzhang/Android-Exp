@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实验1 · Android基础</string>
+    <string name="experiment_label">LAB 01 / ANDROID 开发基础</string>
+    <string name="hello_android">Hello, Android!</string>
+    <string name="description">我的第一个 Android 应用。\n\n使用 Java 编写 Activity，使用 XML 描述界面，通过按钮事件与界面交互。</string>
+    <string name="hello_button">向 Android 打个招呼</string>
+    <string name="welcome_message">你好，Android！</string>
+    <string name="click_count">已打招呼 %1$d 次</string>
+</resources>

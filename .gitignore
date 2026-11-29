@@ -1,0 +1,53 @@
+# Gradle / Android / Java build products
+.gradle/
+.kotlin/
+**/build/
+out/
+bin/
+*.class
+*.apk
+*.aab
+*.dex
+*.hprof
+local.properties
+captures/
+.cxx/
+.externalNativeBuild/
+# Keep the official Gradle wrapper JAR in source control.
+
+# IDE caches and machine-specific settings
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs, credentials, signing keys and local environment files
+*.log
+logs/
+.env
+.env.*
+*.env
+environment
+environment.*
+**/environment*
+secrets/
+*.jks
+*.keystore
+key.properties
+credentials*.json
+*.pem
+
+# Python validation tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+htmlcov/
+.coverage
+
+# Local verification artifacts
+verification-local/

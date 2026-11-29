@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/font_size" android:title="@string/font_size">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/font_small" android:title="@string/font_small" />
+                <item android:id="@+id/font_medium" android:title="@string/font_medium" android:checked="true" />
+                <item android:id="@+id/font_large" android:title="@string/font_large" />
+            </group>
+        </menu>
+    </item>
+    <item android:id="@+id/ordinary_item" android:title="@string/ordinary_item" />
+    <item android:id="@+id/font_color" android:title="@string/font_color">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/color_red" android:title="@string/color_red" />
+                <item android:id="@+id/color_black" android:title="@string/color_black" android:checked="true" />
+            </group>
+        </menu>
+    </item>
+</menu>

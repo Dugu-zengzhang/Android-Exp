@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">实验2 · Android 界面布局</string>
+    <string name="linear_title">线性布局</string>
+    <string name="table_title">Hello TableLayout</string>
+    <string name="calculator_title">ConstraintLayoutTest</string>
+    <string name="space_title">Space Travel</string>
+    <string name="tasks_title">课程学习任务</string>
+    <string name="input_hint">Input</string>
+    <string name="clear">清空</string>
+    <string name="stations">Space Stations</string>
+    <string name="flights">Flights</string>
+    <string name="rovers">Rovers</string>
+    <string name="swap">交换出发地和目的地</string>
+    <string name="one_way">One Way</string>
+    <string name="depart">DEPART</string>
+    <string name="travellers">%1$d Traveller(s)</string>
+    <string name="selected_tab">已选择 %1$s</string>
+    <string name="booking">%1$s → %2$s，%3$d 位旅客，%4$s</string>
+</resources>

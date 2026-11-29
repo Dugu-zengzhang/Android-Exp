@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="2dp" android:background="#000000">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/LinearCell" android:layout_weight="20" android:text="One,One" />
+        <TextView style="@style/LinearCell" android:layout_weight="32" android:text="One,Two" />
+        <TextView style="@style/LinearCell" android:layout_weight="24" android:text="One,Three" />
+        <TextView style="@style/LinearCell" android:layout_weight="24" android:text="One,Four" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/LinearCell" android:layout_weight="20" android:text="Two,One" />
+        <TextView style="@style/LinearCell" android:layout_weight="32" android:text="Two,Two" />
+        <TextView style="@style/LinearCell" android:layout_weight="24" android:text="Two,Three" />
+        <TextView style="@style/LinearCell" android:layout_weight="24" android:text="Two,Four" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/LinearCell" android:text="Three,One" />
+        <TextView style="@style/LinearCell" android:text="Three,Two" />
+        <TextView style="@style/LinearCell" android:text="Three,Three" />
+        <TextView style="@style/LinearCell" android:text="Three,Four" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/LinearCell" android:layout_weight="21" android:text="Four,One" />
+        <TextView style="@style/LinearCell" android:layout_weight="32" android:text="Four,Two" />
+        <TextView style="@style/LinearCell" android:layout_weight="25" android:text="Four,Three" />
+        <TextView style="@style/LinearCell" android:layout_weight="22" android:text="Four,Four" />
+    </LinearLayout>
+</LinearLayout>

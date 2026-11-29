@@ -1,0 +1,21 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F5F4EF">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/back" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/cancel"/>
+        <Button android:id="@+id/save" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/save" android:backgroundTint="#236650" android:textColor="#FFFFFF"/>
+    </LinearLayout>
+    <EditText android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/title_hint" android:textSize="24sp" android:textStyle="bold" android:inputType="textCapSentences" android:maxLength="200"/>
+    <Spinner android:id="@+id/category" android:layout_width="match_parent" android:layout_height="48dp" android:entries="@array/categories" android:contentDescription="笔记分类"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <CheckBox android:id="@+id/pinned" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/pinned"/>
+        <CheckBox android:id="@+id/done" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/done"/>
+    </LinearLayout>
+    <TextView android:id="@+id/timestamps" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#66756A"/>
+    <EditText android:id="@+id/body" android:layout_width="match_parent" android:layout_height="220dp" android:layout_weight="1" android:layout_marginTop="12dp" android:maxLength="20000" android:gravity="top|start" android:hint="@string/body_hint" android:inputType="textMultiLine|textCapSentences" android:background="@drawable/card" android:scrollbars="vertical"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/delete" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/delete"/>
+        <Button android:id="@+id/export" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/export"/>
+    </LinearLayout>
+</LinearLayout>
+
+</ScrollView>

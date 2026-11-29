@@ -1,0 +1,21 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="五种布局练习" android:textSize="26sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="点击进入对应实验，使用返回键回到目录。" android:paddingTop="12dp"
+            android:paddingBottom="24dp" android:textSize="16sp" />
+        <Button android:id="@+id/open_linear" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="1 · LinearLayout 线性布局" />
+        <Button android:id="@+id/open_table" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="2 · TableLayout 表格布局" />
+        <Button android:id="@+id/open_calculator" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="3 · ConstraintLayout 计算器" />
+        <Button android:id="@+id/open_space" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="4 · ConstraintLayout 太空旅行" />
+        <Button android:id="@+id/open_tasks" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="5 · Compose 课程学习任务" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,34 @@
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:stretchColumns="1" android:background="#222222" android:padding="4dp">
+    <TableRow android:id="@+id/file_open" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text=" " />
+        <TextView style="@style/FileCell" android:text="Open..." />
+        <TextView style="@style/FileCell" android:gravity="end|center_vertical" android:text="Ctrl-O" />
+    </TableRow>
+    <TableRow android:id="@+id/file_save" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text=" " />
+        <TextView style="@style/FileCell" android:text="Save..." />
+        <TextView style="@style/FileCell" android:gravity="end|center_vertical" android:text="Ctrl-S" />
+    </TableRow>
+    <TableRow android:id="@+id/file_save_as" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text=" " />
+        <TextView style="@style/FileCell" android:text="Save As..." />
+        <TextView style="@style/FileCell" android:gravity="end|center_vertical" android:text="Ctrl-Shift-S" />
+    </TableRow>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#AAAAAA" />
+    <TableRow android:id="@+id/file_import" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text="X" />
+        <TextView style="@style/FileCell" android:text="Import..." />
+    </TableRow>
+    <TableRow android:id="@+id/file_export" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text="X" />
+        <TextView style="@style/FileCell" android:text="Export..." />
+        <TextView style="@style/FileCell" android:gravity="end|center_vertical" android:text="Ctrl-E" />
+    </TableRow>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#AAAAAA" />
+    <TableRow android:id="@+id/file_quit" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+        <TextView style="@style/FileCell" android:text=" " />
+        <TextView style="@style/FileCell" android:text="Quit" />
+    </TableRow>
+</TableLayout>
