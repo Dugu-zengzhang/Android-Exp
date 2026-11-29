@@ -7,6 +7,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
+import android.os.SystemClock;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.Test;
@@ -25,9 +26,11 @@ public class NotePadIntegrationTest {
         assertNotNull(uri);
         try {
             long created;
+            long modifiedBefore;
             try (Cursor c = resolver.query(uri, null, null, null, null)) {
                 assertTrue(c.moveToFirst()); created = c.getLong(c.getColumnIndexOrThrow("created"));
-                assertTrue(created > 0); assertEquals(created, c.getLong(c.getColumnIndexOrThrow("modified")));
+                modifiedBefore = c.getLong(c.getColumnIndexOrThrow("modified"));
+                assertTrue(created > 0); assertEquals(created, modifiedBefore);
             }
             for (String keyword : new String[]{"100%_", "只在正文中出现", "'100"}) {
                 NoteQuery q = new NoteQuery(keyword, "待办", 0);
@@ -36,11 +39,13 @@ public class NotePadIntegrationTest {
             NoteQuery absent = new NoteQuery("not-in-this-note", "", 0);
             try (Cursor c = resolver.query(uri, null, absent.selection, absent.args, absent.order)) { assertEquals(0, c.getCount()); }
             value.clear(); value.put("done", 1); value.put("title", "已修改标题");
+            SystemClock.sleep(5); // make sure the provider's millisecond timestamp advances
             assertEquals(1, resolver.update(uri, value, null, null));
             try (Cursor c = resolver.query(uri, null, null, null, null)) {
                 assertTrue(c.moveToFirst()); assertEquals(1, c.getInt(c.getColumnIndexOrThrow("done")));
                 assertEquals(created, c.getLong(c.getColumnIndexOrThrow("created")));
-                assertTrue(c.getLong(c.getColumnIndexOrThrow("modified")) >= created);
+                assertTrue("修改后 modified 应严格大于插入时的值",
+                        c.getLong(c.getColumnIndexOrThrow("modified")) > modifiedBefore);
             }
         } finally { assertEquals(1, resolver.delete(uri, null, null)); }
         try (Cursor c = resolver.query(uri, null, null, null, null)) { assertEquals(0, c.getCount()); }
