@@ -1,20 +1,20 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F5F4EF">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <Button android:id="@+id/back" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/cancel"/>
-        <Button android:id="@+id/save" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/save" android:backgroundTint="#236650" android:textColor="#FFFFFF"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+        <Button android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="0dp" android:minHeight="0dp" android:stateListAnimator="@null" android:background="@drawable/header_press" android:text="@string/cancel" android:textColor="@color/header_text_color" android:textSize="16sp" android:paddingStart="10dp" android:paddingEnd="10dp" android:gravity="center_vertical"/>
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <ImageButton android:id="@+id/more" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/header_press" android:src="@drawable/ic_more" android:tint="@color/header_text_color" android:padding="12dp" android:scaleType="fitCenter" android:contentDescription="@string/more_actions"/>
+        <Button android:id="@+id/save" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="0dp" android:minHeight="0dp" android:stateListAnimator="@null" android:background="@drawable/header_press" android:text="@string/save" android:drawableStart="@drawable/ic_save" android:drawableTint="@color/header_text_color" android:drawablePadding="4dp" android:textColor="@color/header_text_color" android:textSize="16sp" android:paddingStart="12dp" android:paddingEnd="12dp" android:gravity="center_vertical"/>
     </LinearLayout>
-    <EditText android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/title_hint" android:textSize="24sp" android:textStyle="bold" android:inputType="textCapSentences" android:maxLength="200"/>
-    <Spinner android:id="@+id/category" android:layout_width="match_parent" android:layout_height="48dp" android:entries="@array/categories" android:contentDescription="笔记分类"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <CheckBox android:id="@+id/pinned" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/pinned"/>
-        <CheckBox android:id="@+id/done" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/done"/>
-    </LinearLayout>
-    <TextView android:id="@+id/timestamps" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#66756A"/>
-    <EditText android:id="@+id/body" android:layout_width="match_parent" android:layout_height="220dp" android:layout_weight="1" android:layout_marginTop="12dp" android:maxLength="20000" android:gravity="top|start" android:hint="@string/body_hint" android:inputType="textMultiLine|textCapSentences" android:background="@drawable/card" android:scrollbars="vertical"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <Button android:id="@+id/delete" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/delete"/>
-        <Button android:id="@+id/export" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/export"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <EditText android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/title_hint" android:textSize="24sp" android:textStyle="bold" android:inputType="textCapSentences" android:maxLength="200"/>
+        <View android:id="@+id/title_divider" android:layout_width="match_parent" android:layout_height="2dp" android:background="#1E4437"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="分类：" android:textSize="14sp" android:textColor="#55635A"/>
+            <Spinner android:id="@+id/category" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:spinnerMode="dropdown" android:contentDescription="笔记分类"/>
+        </LinearLayout>
+        <TextView android:id="@+id/timestamps" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#66756A"/>
+        <EditText android:id="@+id/body" android:layout_width="match_parent" android:layout_height="220dp" android:layout_weight="1" android:layout_marginTop="12dp" android:padding="16dp" android:textSize="16sp" android:lineSpacingExtra="4dp" android:maxLength="20000" android:gravity="top|start" android:hint="@string/body_hint" android:inputType="textMultiLine|textCapSentences" android:background="@drawable/card" android:scrollbars="vertical"/>
     </LinearLayout>
 </LinearLayout>
 

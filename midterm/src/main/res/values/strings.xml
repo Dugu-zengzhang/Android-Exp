@@ -1,16 +1,18 @@
 <resources>
-    <string name="app_name">拾记 · NotePad</string>
+    <string name="app_name">一滴记</string>
     <string name="new_note">新建笔记</string>
     <string name="search_hint">搜索标题或正文</string>
     <string name="title_hint">标题</string>
     <string name="body_hint">记下此刻的想法…</string>
     <string name="save">保存</string>
-    <string name="cancel">返回</string>
+    <string name="cancel">← 返回</string>
     <string name="delete">删除</string>
     <string name="export">导出 TXT</string>
+    <string name="more_actions">更多操作</string>
+    <string name="menu_copy">复制全文</string>
+    <string name="menu_share">分享</string>
+    <string name="menu_count">字数统计</string>
     <string name="pinned">置顶笔记</string>
     <string name="done">待办已完成</string>
-    <string-array name="categories"><item>生活</item><item>学习</item><item>工作</item><item>待办</item></string-array>
-    <string-array name="filters"><item>全部分类</item><item>生活</item><item>学习</item><item>工作</item><item>待办</item></string-array>
-    <string-array name="sorts"><item>最近修改</item><item>最早创建</item><item>标题排序</item></string-array>
+    <string-array name="sorts"><item>修改时间</item><item>分类方式</item><item>创建时间</item><item>是否待办</item></string-array>
 </resources>

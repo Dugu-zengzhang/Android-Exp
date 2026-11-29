@@ -136,6 +136,12 @@ public final class NotePad {
         public static final String COLUMN_NAME_CATEGORY = "category";
         public static final String COLUMN_NAME_DONE = "done";
         public static final String COLUMN_NAME_PINNED = "pinned";
+        public static final String COLUMN_NAME_REMIND_AT = "remind_at";
+        public static final String COLUMN_NAME_REMIND_REPEAT = "remind_repeat";
+        public static final String COLUMN_NAME_REMIND_DAYS = "remind_days";
+        public static final String COLUMN_NAME_DELETED = "deleted";
+        public static final String COLUMN_NAME_DELETED_AT = "deleted_at";
+        public static final String COLUMN_NAME_FAVORITE = "favorite";
 
         public static final String COLUMN_NAME_TITLE = "title";
 

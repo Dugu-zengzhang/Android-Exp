@@ -65,7 +65,7 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
     /**
      * The database version
      */
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 5;
 
     /**
      * A projection map used to select columns from the database
@@ -139,7 +139,7 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
         // Creates a new projection map instance. The map returns a column name
         // given a string. The two are usually equal.
         sNotesProjectionMap = new HashMap<String, String>();
-        for (String column : new String[]{"category", "done", "pinned"}) sNotesProjectionMap.put(column, column);
+        for (String column : new String[]{"category", "done", "pinned", "remind_at", "remind_repeat", "remind_days", "deleted", "deleted_at", "favorite"}) sNotesProjectionMap.put(column, column);
 
         // Maps the string "_ID" to the column name "_ID"
         sNotesProjectionMap.put(NotePad.Notes._ID, NotePad.Notes._ID);
@@ -200,9 +200,15 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
                    + NotePad.Notes.COLUMN_NAME_NOTE + " TEXT,"
                    + NotePad.Notes.COLUMN_NAME_CREATE_DATE + " INTEGER,"
                    + NotePad.Notes.COLUMN_NAME_MODIFICATION_DATE + " INTEGER,"
-                   + "category TEXT NOT NULL DEFAULT '生活',"
+                   + "category TEXT NOT NULL DEFAULT '未分类',"
                    + "done INTEGER NOT NULL DEFAULT 0,"
-                   + "pinned INTEGER NOT NULL DEFAULT 0"
+                   + "pinned INTEGER NOT NULL DEFAULT 0,"
+                    + "remind_at INTEGER NOT NULL DEFAULT 0,"
+                    + "remind_repeat INTEGER NOT NULL DEFAULT 0,"
+                    + "remind_days INTEGER NOT NULL DEFAULT 0,"
+                    + "deleted INTEGER NOT NULL DEFAULT 0,"
+                    + "deleted_at INTEGER NOT NULL DEFAULT 0,"
+                    + "favorite INTEGER NOT NULL DEFAULT 0"
                    + ");");
        }
 
@@ -217,9 +223,15 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
 
            // v3 adds columns in place, preserving all existing v2 notes.
            if (oldVersion < 3) {
-               db.execSQL("ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT '生活'");
+               db.execSQL("ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT '未分类'");
                db.execSQL("ALTER TABLE notes ADD COLUMN done INTEGER NOT NULL DEFAULT 0");
                db.execSQL("ALTER TABLE notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN remind_at INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN remind_repeat INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN remind_days INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN deleted_at INTEGER NOT NULL DEFAULT 0");
+                db.execSQL("ALTER TABLE notes ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0");
            }
        }
    }

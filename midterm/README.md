@@ -1,6 +1,6 @@
 # 期中实验：NotePad 记事本功能扩展
 
-本实验以课程提供的 NotePad 为基础，完成笔记列表时间戳、标题或正文查询两项基本功能，并增加分类、待办状态、置顶排序和 TXT 导出。应用名称为“拾记 · NotePad”，使用 Java、XML、ContentProvider 和 SQLite 实现，数据保存在设备本地。
+本实验以课程提供的 NotePad 为基础，完成笔记列表时间戳、标题或正文查询两项基本功能，并扩展出分类、待办与提醒、置顶、收藏、最近删除、批量管理、主题色和 TXT 导出等能力。应用名称为“一滴记”，使用 Java、XML、ContentProvider 和 SQLite 实现，数据保存在设备本地。
 
 ## 从课程 NotePad 到本实验
 
@@ -24,25 +24,18 @@ Java 包名保留为 `com.example.android.notepad`，安装包 ID 改为 `edu.an
 | `_id` | 笔记唯一标识 | 原工程主键；打开笔记时使用这个 ID |
 | `title`、`note` | 标题、正文 | 原工程字段 |
 | `created`、`modified` | 创建和修改时间 | 原工程字段，存储毫秒时间戳 |
-| `category` | 分类 | 新增，默认“生活” |
-| `done` | 待办是否完成 | 新增，默认 `0` |
+| `category` | 分类 | 新增，默认“未分类” |
+| `done` | 待办状态：`0` 普通、`1` 未完成、`2` 已完成 | 新增，默认 `0` |
 | `pinned` | 是否置顶 | 新增，默认 `0` |
+| `remind_at` / `remind_repeat` / `remind_days` | 提醒时间与循环方式 | 新增，默认 `0` |
+| `deleted` / `deleted_at` | 软删除标记与删除时间（最近删除、30 天保留） | 新增，默认 `0` |
+| `favorite` | 是否收藏 | 新增，默认 `0` |
 
-原示例的升级逻辑会删除表后重建。本实验将 v2 → v3 改为增加列，保留已有 `_id`、正文和时间数据：
-
-```java
-if (oldVersion < 3) {
-    db.execSQL("ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT '生活'");
-    db.execSQL("ALTER TABLE notes ADD COLUMN done INTEGER NOT NULL DEFAULT 0");
-    db.execSQL("ALTER TABLE notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0");
-}
-```
-
-这段代码位于 `NotePadProvider.DatabaseHelper.onUpgrade()`。迁移针对应用自身的旧数据库；由于安装包 ID 已更改，它不会自动读取另一个包名下的课程旧应用数据，也没有提供跨应用导入功能。
+原示例的升级逻辑会删除表后重建。本实验将 v2 起改为逐版本增加列，保留已有 `_id`、正文和时间数据；数据库当前版本为 v5，新增列包括分类、待办状态、置顶、提醒、软删除和收藏等字段。迁移逻辑位于 `NotePadProvider.DatabaseHelper.onUpgrade()`。迁移针对应用自身的旧数据库；由于安装包 ID 已更改，它不会自动读取另一个包名下的课程旧应用数据，也没有提供跨应用导入功能。
 
 ## 基本功能一：笔记条目显示时间戳
 
-首页每条笔记显示标题、正文摘要、分类和“修改于 yyyy-MM-dd HH:mm:ss”。进入编辑器可以同时看到创建时间与修改时间。时间采用设备本地时区格式化，相关代码在 [NoteUi.time()](src/main/java/com/example/android/notepad/NoteUi.java)。
+首页每条笔记显示标题、正文摘要、分类和“修改于 …”。列表时间采用相对显示：5 分钟内为“x 分钟前”，今天为“今天 HH:mm”，今年内为“M月d日”，更早为“yyyy年M月d日”；设置过提醒的待办还会在时间后追加“提醒 M月d日 HH:mm”。进入编辑器可以同时看到精确的创建与修改时间，相关代码在 [NoteUi.java](src/main/java/com/example/android/notepad/NoteUi.java)。
 
 新增笔记时，Provider 用同一个当前时间补齐 `created` 和 `modified`。编辑保存时，`NoteEditor.save()` 提交标题、正文和扩展字段，Provider 的 `update()` 统一补写修改时间：
 
@@ -53,7 +46,7 @@ values.put(NotePad.Notes.COLUMN_NAME_MODIFICATION_DATE, System.currentTimeMillis
 
 编辑器不会在普通保存操作中改写 `created`。因此创建时间用于记录笔记的起点，修改时间用于列表显示和“最近修改”排序。再次保存也会更新修改时间，包括先保存再导出的操作。
 
-下图中，“复习 Android 数据存储”被置顶；“周末阅读计划”属于待办分类且已完成。两条记录都显示修改时间。
+下图为列表截图，展示置顶、待办状态和修改时间。
 
 <img src="../docs/screenshots/midterm/midterm-list.png" width="320" alt="笔记列表展示置顶、待办状态和修改时间" />
 
@@ -76,27 +69,30 @@ values.add("%" + escaped + "%");
 
 <img src="../docs/screenshots/midterm/midterm-search.png" width="320" alt="搜索正文中的参数化查询，列表只保留匹配的笔记" />
 
-## 扩展功能：分类、待办与置顶排序
+## 扩展功能：分类、待办、置顶与更多
 
-编辑器中选择“生活、学习、工作、待办”之一，分类随笔记一起保存。首页的分类下拉框用于筛选。当前分类是固定选项，不包含新增、改名或删除自定义分类的管理页面。
+### 分类
 
-“待办已完成”仅在分类为“待办”时启用；切换到其他分类会取消完成状态。保存时再次检查分类，防止普通笔记携带待办完成标记：
+默认分类为“未分类、生活、学习、工作”，分类支持自定义管理：
 
-```java
-values.put("category", category.getSelectedItem().toString());
-values.put("pinned", pinned.isChecked() ? 1 : 0);
-values.put("done", category.getSelectedItem().toString().equals("待办") && done.isChecked() ? 1 : 0);
-```
+- 在主页分类下拉或编辑器分类里点“＋ 新建分类”，可为新分类选择**颜色**和**图标**；
+- 在“管理分类”里**长按自定义分类**可改名（改名后该分类下的笔记一并跟随）或删除（删除后该分类下的笔记移到“未分类”）；默认分类不可修改删除。
 
-置顶笔记在所有排序方式下优先展示。随后可以按修改时间降序、创建时间升序或标题顺序排序，最后以 `_id DESC` 固定相同排序值下的顺序。`NotesList` 用 SharedPreferences 保存排序选项，下次打开时恢复；这项偏好不改变笔记内容。
+每条笔记左侧有一条与分类颜色一致的色条，分类名和图标也按分类着色。主页可按下拉框筛选分类，也可按“查看”下拉（修改时间/分类方式/创建时间/是否待办）配合正序/逆序图标排序。
 
-列表条目的 ID 来自数据库 `_id`。点击条目时通过 `ContentUris.withAppendedId()` 打开对应记录，排序、搜索后不会把显示位置误当成笔记 ID。
+### 待办与提醒
 
-下图为编辑器，显示“学习”分类、已勾选的置顶状态、创建/修改时间和正文。非待办分类下的完成复选框处于禁用状态。
+长按笔记选择“设为待办”后，条目右侧出现空心圆。点击空心圆弹出完成对话框（长按按钮 1.5 秒，进度条+震动），完成后待办进入“最近删除”。已完成待办在最近删除里可“取消完成”，取消后回到主页列表。完成对话框内可“设置提醒时间”，支持日期/时间、日循环/周循环/持续几天；到点发出通知，点击通知自动置顶该笔记。
 
-<img src="../docs/screenshots/midterm/midterm-editor.png" width="320" alt="笔记编辑器显示分类、置顶、时间和正文" />
+### 置顶、收藏与最近删除
 
-三张图片均采集自 Android 9 模拟器中的真实应用。两条样例笔记由仪器测试建立，测试结束会清理；新安装应用默认显示空列表。
+置顶笔记在所有排序方式下优先展示，标题右侧有深灰图钉。笔记可收藏，收藏页单独列出。删除笔记进入“最近删除”，保留 30 天后自动彻底删除；最近删除里可逐条或批量“还原/彻底删除”，已完成待办还可“取消完成”。
+
+### 批量管理与主题色
+
+主页四点菜单可进入“批量管理”，勾选后批量删除、批量修改分类；最近删除里也可批量还原或批量彻底删除。“设置主题色”提供多套柔和背景色与配套按钮强调色，主页与编辑器同步生效。
+
+列表条目的 ID 来自数据库 `_id`。点击条目时通过 `ContentUris.withAppendedId()` 打开对应记录，排序、搜索后不会把显示位置误当成笔记 ID。首次启动会生成一批覆盖上述状态的示例笔记，便于直接查看效果。
 
 ## 扩展功能：导出 UTF-8 文本
 
