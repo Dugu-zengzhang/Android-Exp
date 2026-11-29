@@ -1,8 +1,8 @@
 # Android-Exp：移动软件开发实验
 
-本仓库包含四个可独立安装的应用：Android 开发基础、界面布局、界面组件，以及基于课程 NotePad 源码扩展的记事本。前三个模块以 Java/XML 实现，实验 2 的 Compose 任务清单使用 Kotlin。
+本仓库用于持续整理移动软件开发课程的实验源码、报告和验证资料。当前已收录实验 1、2、3 和期中 NotePad，后续实验按独立模块追加。现有模块以 Java/XML 为主，实验 2 的 Compose 任务清单使用 Kotlin。
 
-## 按实验查看报告
+## 当前实验目录
 
 | 实验 | 报告入口 | 建议检查的运行结果 |
 | --- | --- | --- |
@@ -21,13 +21,17 @@ Android-Exp/
 ├── lab2/                 传统布局与 Compose 任务列表
 ├── lab3/                 Android 界面组件
 ├── midterm/              NotePad 记事本
-├── docs/screenshots/     16 张实际运行截图
+├── docs/README.md        公共文档索引与新增实验维护规则
+├── docs/screenshots/     按实验模块归档的实际运行截图
 ├── docs/VERIFICATION.md  构建和测试结果、未覆盖的验证范围
-├── gradle/wrapper/       固定版本的 Gradle 启动文件
-└── tools/verify_assets.py 课程素材校验脚本
+├── gradle/               共享构建工具说明与 Gradle Wrapper
+├── tools/                仓库维护与素材校验工具
+└── licenses/             第三方许可原文及索引
 ```
 
-四个模块使用不同应用 ID，可以同时安装。期中模块保留上游 `com.example.android.notepad` Java 包名，其安装 ID 为 `edu.android.experiments.midterm`。
+各实验使用不同应用 ID，可以同时安装。期中模块保留上游 `com.example.android.notepad` Java 包名，其安装 ID 为 `edu.android.experiments.midterm`。公共目录服务于整个仓库，不归属于某一个实验。
+
+共享资料入口：[文档索引](docs/README.md)、[构建工具](gradle/README.md)、[校验工具](tools/README.md)、[许可索引](licenses/README.md)。
 
 ## 在其他电脑上检查
 
@@ -53,7 +57,7 @@ chmod +x gradlew
 
 生成的 APK 位于 `<模块>/build/outputs/apk/debug/`。若只检查一个实验，可使用 `:lab2:assembleDebug` 等模块任务。模块报告中提供了相应操作步骤。
 
-## 已执行的验证
+## 现有实验的验证结果（2026-11-29）
 
 | 项目 | 结果 |
 | --- | --- |
@@ -64,7 +68,13 @@ chmod +x gradlew
 | 实验 1 手动交互 | 安装、启动、按钮计数与 Toast 验证通过 |
 | 指定图片 | 12 张 SHA-256 与课程附件一致 |
 
-详细证据及未覆盖项见[验证记录](docs/VERIFICATION.md)，图片见[运行截图索引](docs/screenshots/README.md)。API 28 的测试结果不等同于所有 Android 版本均已实测。
+以上结果仅覆盖表中已有模块。详细证据及未覆盖项见[验证记录](docs/VERIFICATION.md)，图片见[运行截图索引](docs/screenshots/README.md)。新增实验应单独记录实际执行的验证，不沿用旧模块的通过结论。
+
+## 追加后续实验
+
+新增实验时建立独立模块，在 [settings.gradle](settings.gradle) 注册，并使用独立的 namespace 和 applicationId。模块自己的 README 记录题目要求、实现、截图和结果；随后在本页实验目录添加入口。
+
+截图放入 `docs/screenshots/<模块名>/`。如使用新的课程素材，同步更新素材清单和校验记录；具体步骤见[公共文档维护规则](docs/README.md)。共享构建版本在根目录统一维护，模块不复制另一套 Wrapper。
 
 ## 源码来源与版本管理
 
@@ -72,4 +82,15 @@ chmod +x gradlew
 
 [`.gitignore`](.gitignore) 排除 Android/Java 编译输出、Python 缓存、IDE 文件、日志、本机配置与环境密钥。Gradle Wrapper JAR 是构建所需文件，保留在仓库；APK 和 PAT 不上传。
 
-按实验范围组织后续提交，分别使用 `lab1:`、`lab2:`、`lab3:`、`midterm:` 前缀。提交前查看状态和 diff，得到确认后正常推送，不使用强制推送。
+提交备注按改动用途区分：
+
+| 改动范围 | 备注示例 |
+| --- | --- |
+| 单个实验的实现或报告 | `lab4: 完成该次实验的具体功能`，期中沿用 `midterm:` |
+| 首页、公共文档和截图索引 | `docs: 更新项目文档索引` |
+| 构建工具的使用说明 | `docs(build): 补充共享构建工具说明` |
+| 构建配置或依赖版本 | `build: 更新共享构建配置` |
+| 校验脚本的实现 | `chore(tooling): 改进素材校验工具` |
+| 测试代码 | `test(lab4): 补充该实验的行为测试` |
+
+`lab4` 在此仅作命名示例，不表示该实验已经完成。公共改动单独提交，不混入 `lab1:` 等实验备注。提交前查看状态和 diff，得到确认后正常推送，不使用强制推送。
