@@ -1,63 +1,75 @@
-# Android-Exp · 移动软件开发实验
+# Android-Exp：移动软件开发实验
 
-实验 1、实验 2、实验 3 和期中 NotePad 的完整 Android Studio 多模块工程。前三个实验相互独立，期中实验基于课程提供的 NotePad 扩展。以 Java/XML 为主；实验 2 的 Compose 页面使用 Kotlin。
+本仓库包含四个可独立安装的应用：Android 开发基础、界面布局、界面组件，以及基于课程 NotePad 源码扩展的记事本。前三个模块以 Java/XML 实现，实验 2 的 Compose 任务清单使用 Kotlin。
 
-仓库：<https://github.com/Dugu-zengzhang/Android-Exp>
+## 按实验查看报告
 
-## 实验导航
-
-| 模块 | 实验内容 | 说明 |
+| 实验 | 报告入口 | 建议检查的运行结果 |
 | --- | --- | --- |
-| [lab1](lab1/README.md) | Android 开发基础 | 可运行的第一个应用、工程结构和 Git 工作流 |
-| [lab2](lab2/README.md) | Android 界面布局 | LinearLayout、TableLayout、两个 ConstraintLayout 页面、Compose 任务清单 |
-| [lab3](lab3/README.md) | Android 界面组件 | SimpleAdapter + Toast + 通知、自定义 AlertDialog、XML 菜单、ActionMode、RecyclerView |
-| [midterm](midterm/README.md) | NotePad 记事本 | 时间戳、标题/正文搜索、分类、待办、置顶排序、TXT 导出 |
+| 实验 1：开发基础 | [工程入口、按钮事件与状态保存](lab1/README.md) | 点击问候按钮，观察计数与 Toast |
+| 实验 2：界面布局 | [五个布局页面及 Compose 状态更新](lab2/README.md) | 对照线性/表格/约束布局；添加、勾选和删除任务 |
+| 实验 3：界面组件 | [列表、通知、对话框、菜单与多选操作](lab3/README.md) | 点击动物发送通知；修改字体；多选删除；新增并滚动列表 |
+| 期中实验：NotePad | [时间戳、搜索、数据迁移和扩展功能](midterm/README.md) | 新建笔记后按正文检索，再检查分类、待办、置顶和导出 |
 
-每个模块单独生成 APK，可同时安装。实验 2 的六张航天图片和实验 3 的六张动物图片均使用题目给定素材，来源及 SHA-256 见 [素材清单](docs/ASSETS.md)。
+各实验报告包含对应源码链接、关键代码和实际运行截图。实验 2 的六张航天图片与实验 3 的六张动物图片均取自课程附件，已逐一校验原始 SHA-256，见[素材清单](docs/ASSETS.md)。
 
-## 构建与运行
+## 工程结构
 
-环境：JDK 17、Android SDK Platform 35、Build Tools 34.0.0，运行设备 Android 8.0 / API 26 及以上。固定使用 Gradle 8.9、Android Gradle Plugin 8.7.3 和 Kotlin / Compose Compiler 2.0.21；不要求追踪最新版本。
+```text
+Android-Exp/
+├── lab1/                 第一个 Android 应用
+├── lab2/                 传统布局与 Compose 任务列表
+├── lab3/                 Android 界面组件
+├── midterm/              NotePad 记事本
+├── docs/screenshots/     16 张实际运行截图
+├── docs/VERIFICATION.md  构建和测试结果、未覆盖的验证范围
+├── gradle/wrapper/       固定版本的 Gradle 启动文件
+└── tools/verify_assets.py 课程素材校验脚本
+```
 
-1. 克隆本仓库，在 Android Studio 中打开**仓库根目录**。
-2. SDK Manager 安装 Android SDK Platform 35 与 Build Tools 34.0.0。将 Gradle JDK 设为 17。
-3. Android Studio 自动生成本机 `local.properties`；命令行使用时可在该文件填写 `sdk.dir=你的SDK路径`。此文件被 Git 忽略。
-4. 等待 Gradle 同步，在运行配置中选择 `lab1` / `lab2` / `lab3` / `midterm`，启动模拟器或连接开启 USB 调试的设备。
+四个模块使用不同应用 ID，可以同时安装。期中模块保留上游 `com.example.android.notepad` Java 包名，其安装 ID 为 `edu.android.experiments.midterm`。
+
+## 在其他电脑上检查
+
+1. 克隆公开仓库：`git clone https://github.com/Dugu-zengzhang/Android-Exp.git`。
+2. 在 Android Studio 打开克隆后的**根目录**，选择 JDK 17；安装 SDK Platform 35、Build Tools 34.0.0。
+3. 等待 Gradle 同步。Android Studio 会生成本机 `local.properties`；命令行构建也可自行设置 `sdk.dir`。
+4. 选择 `lab1`、`lab2`、`lab3` 或 `midterm` 运行配置，使用 Android 8.0（API 26）及以上设备。
+
+构建工具固定为 Gradle 8.9、AGP 8.7.3；Kotlin 和 Compose Compiler 为 2.0.21。首次解析依赖需要访问 Google Maven、Maven Central 和 Gradle 分发站点。
 
 Windows PowerShell：
 
 ```powershell
-.\gradlew.bat :lab1:assembleDebug :lab2:assembleDebug :lab3:assembleDebug :midterm:assembleDebug
-.\gradlew.bat lintDebug
-.\gradlew.bat :midterm:connectedDebugAndroidTest
+.\gradlew.bat assembleDebug lintDebug testDebugUnitTest
 ```
 
-macOS / Linux：
+macOS/Linux：
 
 ```bash
 chmod +x gradlew
-./gradlew assembleDebug lintDebug
-./gradlew :midterm:connectedDebugAndroidTest
+./gradlew assembleDebug lintDebug testDebugUnitTest
 ```
 
-首次构建需要访问 Google Maven、Maven Central 和 Gradle 分发站点。APK 输出到各模块 `build/outputs/apk/debug/`，不加入版本控制。
+生成的 APK 位于 `<模块>/build/outputs/apk/debug/`。若只检查一个实验，可使用 `:lab2:assembleDebug` 等模块任务。模块报告中提供了相应操作步骤。
 
-## 阅读与验收
+## 已执行的验证
 
-- 各模块 README：要求对应、界面入口、实现逻辑及操作步骤。
-- [验证记录](docs/VERIFICATION.md)：区分已执行的检查与需要在设备上验证的内容。
-- [运行截图](docs/screenshots/README.md)：仅收录从实际应用采集的截图，不将题目参考图当作运行结果。
-- [期中实现与评分对应](midterm/README.md)：时间戳 5 分、搜索 5 分、扩展最高 8 分、README 2 分；不自行宣称评分。
-- [第三方来源](THIRD_PARTY_NOTICES.md)：课程 NotePad 源码及指定图片素材。
+| 项目 | 结果 |
+| --- | --- |
+| 四个模块 Debug 构建 | 全部成功 |
+| 四个模块 Lint | 全部 0 error；warning 数量及范围已记录 |
+| 实验 2 算术单元测试 | 6 项通过 |
+| API 28 设备测试 | 实验 2：2 项；实验 3：7 项；期中：4 项，均通过 |
+| 实验 1 手动交互 | 安装、启动、按钮计数与 Toast 验证通过 |
+| 指定图片 | 12 张 SHA-256 与课程附件一致 |
 
-## 版本控制
+详细证据及未覆盖项见[验证记录](docs/VERIFICATION.md)，图片见[运行截图索引](docs/screenshots/README.md)。API 28 的测试结果不等同于所有 Android 版本均已实测。
 
-`.gitignore` 覆盖 Java/Android 和 Python 检查脚本的编译产物、Gradle / IDE 缓存、日志、本机路径、环境文件与密钥。Gradle Wrapper JAR 是构建入口，保留在仓库。
+## 源码来源与版本管理
 
-提交前检查 `git status` 和 `git diff`。按实验使用 `lab1: 完成Android开发基础实验`、`lab2: 完成Android界面布局实验`、`lab3: 完成Android界面组件实验`、`midterm: 完成NotePad记事本实验` 的提交信息。推送前由仓库所有者确认，不使用强制推送。
+期中实验基于 [fjnu-cse/NotePad](https://github.com/fjnu-cse/NotePad)，保留其数据契约、ContentProvider 和原始版权说明。复用文件及修改范围见[第三方来源说明](THIRD_PARTY_NOTICES.md)。
 
-## 参考
+[`.gitignore`](.gitignore) 排除 Android/Java 编译输出、Python 缓存、IDE 文件、日志、本机配置与环境密钥。Gradle Wrapper JAR 是构建所需文件，保留在仓库；APK 和 PAT 不上传。
 
-- [Android 布局文档](https://developer.android.com/develop/ui/views/layout/declaring-layout)
-- [AGP 8.7 兼容性说明](https://developer.android.com/build/releases/agp-8-7-0-release-notes)
-- [课程 NotePad 源码](https://github.com/fjnu-cse/NotePad)
+按实验范围组织后续提交，分别使用 `lab1:`、`lab2:`、`lab3:`、`midterm:` 前缀。提交前查看状态和 diff，得到确认后正常推送，不使用强制推送。
