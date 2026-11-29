@@ -20,10 +20,9 @@ import android.app.NotificationManager;
 import android.os.Build;
 import android.os.SystemClock;
 import android.service.notification.StatusBarNotification;
-import android.view.MenuItem;
 import android.widget.ListView;
 import android.widget.TextView;
-import androidx.appcompat.widget.PopupMenu;
+import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -172,11 +171,12 @@ public final class ComponentBehaviorTest {
     public void fontSelectionSurvivesRecreation() throws IOException {
         try (ActivityScenario<MenuActivity> scenario = ActivityScenario.launch(MenuActivity.class)) {
             scenario.onActivity(activity -> {
-                PopupMenu menu = new PopupMenu(activity, activity.findViewById(R.id.sample_text));
-                menu.inflate(R.menu.font_menu);
-                MenuItem large = menu.getMenu().findItem(R.id.font_large);
-                activity.onOptionsItemSelected(large);
-                activity.onOptionsItemSelected(menu.getMenu().findItem(R.id.color_red));
+                MenuBuilder menu = new MenuBuilder(activity);
+                activity.onCreateOptionsMenu(menu);
+                assertNotNull("菜单项必须来自 font_menu.xml 并经 onCreateOptionsMenu 加载",
+                        menu.findItem(R.id.font_large));
+                activity.onOptionsItemSelected(menu.findItem(R.id.font_large));
+                activity.onOptionsItemSelected(menu.findItem(R.id.color_red));
             });
             scenario.recreate();
             scenario.onActivity(activity -> {
