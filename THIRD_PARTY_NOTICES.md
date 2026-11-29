@@ -1,5 +1,7 @@
 # 第三方来源与修改说明
 
+本文件按实际复用内容登记来源，后续实验新增第三方内容时继续追加。许可原文及对应关系见 [licenses 目录索引](licenses/README.md)。
+
 ## Android Open Source Project / 课程 NotePad
 
 期中实验基于 <https://github.com/fjnu-cse/NotePad>，读取时提交为 `9279eab943f50012dd299df3417259e3478c8364`。
