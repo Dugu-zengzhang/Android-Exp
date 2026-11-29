@@ -6,7 +6,7 @@
     <string name="space_title">Space Travel</string>
     <string name="tasks_title">课程学习任务</string>
     <string name="input_hint">Input</string>
-    <string name="clear">清空</string>
+    <string name="minus">减号</string>
     <string name="stations">Space Stations</string>
     <string name="flights">Flights</string>
     <string name="rovers">Rovers</string>

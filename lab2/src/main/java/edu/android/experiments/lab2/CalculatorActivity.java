@@ -20,10 +20,7 @@ public class CalculatorActivity extends BaseActivity {
                 R.id.key5, R.id.key6, R.id.key7, R.id.key8, R.id.key9,
                 R.id.key_dot, R.id.key_divide, R.id.key_multiply, R.id.key_plus};
         for (int id : keys) findViewById(id).setOnClickListener(v -> insert(((Button) v).getText().toString()));
-        findViewById(R.id.key_plus).setOnLongClickListener(v -> { insert("-"); return true; });
-        findViewById(R.id.key_clear).setOnClickListener(v -> {
-            expression.setText(""); expression.setError(null); result.setText("0.0");
-        });
+        findViewById(R.id.key_minus).setOnClickListener(v -> insert("-"));
         findViewById(R.id.key_equals).setOnClickListener(v -> calculate());
         expression.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) { calculate(); return true; }

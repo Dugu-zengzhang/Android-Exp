@@ -42,6 +42,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
@@ -127,9 +130,14 @@ private fun TaskScreen(onBack: () -> Unit) {
                                 tasks = tasks.map { if (it.id == task.id) it.copy(done = checked) else it }
                             }), verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = task.done, onCheckedChange = null)
-                            Text(task.title, modifier = Modifier.padding(vertical = 14.dp),
-                                fontSize = 15.sp, color = if (task.done) Color(0xFF737B7F) else Color(0xFF263238),
-                                textDecoration = if (task.done) TextDecoration.LineThrough else TextDecoration.None)
+                            Text(buildAnnotatedString {
+                                withStyle(SpanStyle(textDecoration = if (task.done)
+                                    TextDecoration.LineThrough else TextDecoration.None)) {
+                                    append(task.title)
+                                }
+                            }, modifier = Modifier.padding(vertical = 14.dp),
+                                fontSize = 15.sp,
+                                color = if (task.done) Color(0xFF737B7F) else Color(0xFF263238))
                         }
                         TextButton(onClick = { tasks = tasks.filterNot { it.id == task.id } }) { Text("删除") }
                     }

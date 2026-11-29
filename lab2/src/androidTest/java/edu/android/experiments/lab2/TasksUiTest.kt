@@ -9,6 +9,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -32,6 +34,10 @@ class TasksUiTest {
         compose.onNodeWithText("复习 LazyColumn").performClick()
         compose.onNodeWithText("学习状态管理").performClick()
         compose.onNodeWithText("已完成：3 / 4").assertIsDisplayed()
+        assertStrikethrough("学习 Column 和 Row", true)
+        assertStrikethrough("复习 LazyColumn", true)
+        assertStrikethrough("学习状态管理", true)
+        assertStrikethrough("完成 Compose 实验", false)
         screenshot("compose-added-checked.png")
 
         rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
@@ -41,6 +47,13 @@ class TasksUiTest {
         compose.onAllNodesWithText("删除")[3].performClick()
         compose.onNodeWithText("已完成：2 / 3").assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithText("复习 LazyColumn").fetchSemanticsNodes().size)
+    }
+
+    private fun assertStrikethrough(text: String, expected: Boolean) {
+        val annotated = compose.onNodeWithText(text).fetchSemanticsNode()
+            .config[SemanticsProperties.Text].first()
+        val strikethrough = annotated.spanStyles.any { it.item.textDecoration == TextDecoration.LineThrough }
+        assertEquals(expected, strikethrough)
     }
 
     private fun rotate(requested: Int, expected: Int) {
