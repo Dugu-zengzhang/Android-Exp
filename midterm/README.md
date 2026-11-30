@@ -9,9 +9,9 @@
 | 代码部分 | 沿用的内容 | 本实验的修改 |
 | --- | --- | --- |
 | [NotePad.java](src/main/java/com/example/android/notepad/NotePad.java) | 笔记字段、URI、MIME 类型的数据契约 | 更换 Provider authority，补充分类、完成状态和置顶字段 |
-| [NotePadProvider.java](src/main/java/com/example/android/notepad/NotePadProvider.java) | URI 路由、SQLiteOpenHelper、增删改查接口 | 数据库升为 v3，保留旧记录，更新修改时间，调整变更通知及单条记录的条件组合 |
-| [NotesList.java](src/main/java/com/example/android/notepad/NotesList.java) | 通过 ContentResolver 访问笔记的方式 | 重写列表，加入时间、摘要、搜索、分类筛选与排序 |
-| [NoteEditor.java](src/main/java/com/example/android/notepad/NoteEditor.java) | 使用单条笔记 URI 编辑记录的方式 | 重写编辑器，增加分类、待办、置顶、导出及未保存提示 |
+| [NotePadProvider.java](src/main/java/com/example/android/notepad/NotePadProvider.java) | URI 路由、SQLiteOpenHelper、增删改查接口 | 数据库升为 v5，保留旧记录，更新修改时间，调整变更通知及单条记录的条件组合 |
+| [NotesList.java](src/main/java/com/example/android/notepad/NotesList.java) | 通过 ContentResolver 访问笔记的方式 | 重写列表，加入时间、摘要、搜索、分类筛选、排序、待办、批量与最近删除 |
+| [NoteEditor.java](src/main/java/com/example/android/notepad/NoteEditor.java) | 使用单条笔记 URI 编辑记录的方式 | 重写编辑器，增加分类、导出及未保存提示 |
 
 Java 包名保留为 `com.example.android.notepad`，安装包 ID 改为 `edu.android.experiments.midterm`，Provider authority 为 `edu.android.experiments.midterm.notes`。原代码中的 AOSP 版权头和 Apache 2.0 许可保留，来源说明见 [第三方说明](../THIRD_PARTY_NOTICES.md)。
 
@@ -80,17 +80,25 @@ values.add("%" + escaped + "%");
 
 每条笔记左侧有一条与分类颜色一致的色条，分类名和图标也按分类着色。主页可按下拉框筛选分类，也可按“查看”下拉（修改时间/分类方式/创建时间/是否待办）配合正序/逆序图标排序。
 
+<p align="center"><img src="../docs/screenshots/midterm/midterm-ext-category.png" width="320" alt="编辑器分类下拉：带颜色图标的分类与新建分类" /></p>
+
 ### 待办与提醒
 
 长按笔记选择“设为待办”后，条目右侧出现空心圆。点击空心圆弹出完成对话框（长按按钮 1.5 秒，进度条+震动），完成后待办进入“最近删除”。已完成待办在最近删除里可“取消完成”，取消后回到主页列表。完成对话框内可“设置提醒时间”，支持日期/时间、日循环/周循环/持续几天；到点发出通知，点击通知自动置顶该笔记。
+
+<p align="center"><img src="../docs/screenshots/midterm/midterm-ext-todo.png" width="320" alt="待办完成对话框：长按完成、设置提醒时间" /></p>
 
 ### 置顶、收藏与最近删除
 
 置顶笔记在所有排序方式下优先展示，标题右侧有深灰图钉。笔记可收藏，收藏页单独列出。删除笔记进入“最近删除”，保留 30 天后自动彻底删除；最近删除里可逐条或批量“还原/彻底删除”，已完成待办还可“取消完成”。
 
+<p align="center"><img src="../docs/screenshots/midterm/midterm-ext-trash.png" width="320" alt="最近删除：剩余天数、还原/彻底删除" /></p>
+
 ### 批量管理与主题色
 
 主页四点菜单可进入“批量管理”，勾选后批量删除、批量修改分类；最近删除里也可批量还原或批量彻底删除。“设置主题色”提供多套柔和背景色与配套按钮强调色，主页与编辑器同步生效。
+
+<p align="center"><img src="../docs/screenshots/midterm/midterm-ext-theme.png" width="320" alt="设置主题色：背景色与按钮强调色" /></p>
 
 列表条目的 ID 来自数据库 `_id`。点击条目时通过 `ContentUris.withAppendedId()` 打开对应记录，排序、搜索后不会把显示位置误当成笔记 ID。首次启动会生成一批覆盖上述状态的示例笔记，便于直接查看效果。
 
@@ -115,9 +123,11 @@ try (OutputStream stream = getContentResolver().openOutputStream(data.getData(),
 
 “新建笔记”只打开空编辑器，点“保存”后才插入数据库，避免仅浏览编辑页就留下空记录。标题不能为空；布局中给标题设置 `maxLength="200"`，给正文设置 `maxLength="20000"`，以限制草稿状态大小。
 
-返回时比较当前内容与进入页面或上次保存时的快照。有变动则提供“保存、放弃、继续编辑”三个选择。删除已保存笔记需要二次确认。草稿内容、当前笔记 URI、分类、置顶和待办状态写入 `onSaveInstanceState()`，供 Activity 重建恢复；这不是长期草稿备份，未保存内容不保证在强制结束后恢复。
+返回时比较当前内容与进入页面或上次保存时的快照。有变动则提供“保存、放弃、继续编辑”三个选择。删除已保存笔记需要二次确认。草稿内容、当前笔记 URI 和分类写入 `onSaveInstanceState()`，供 Activity 重建恢复；这不是长期草稿备份，未保存内容不保证在强制结束后恢复。
 
-页面布局见 [note_editor.xml](src/main/res/layout/note_editor.xml) 和 [notes_list.xml](src/main/res/layout/notes_list.xml)。编辑器外层使用 ScrollView，正文有独立输入区域；列表条目采用白色圆角背景，把正文摘要和较小字号的时间信息区分开。Android 15 的系统栏和键盘 inset 在 `NoteUi.insets()` 中按版本处理。
+页面布局见 [note_editor.xml](src/main/res/layout/note_editor.xml) 和 [notes_list.xml](src/main/res/layout/notes_list.xml)。编辑器外层使用 ScrollView，标题下有主题色分割线，正文有独立输入区域；列表条目采用白色圆角背景，把正文摘要和较小字号的时间信息区分开。Android 15 的系统栏和键盘 inset 在 `NoteUi.insets()` 中按版本处理。
+
+<p align="center"><img src="../docs/screenshots/midterm/midterm-editor.png" width="320" alt="编辑页：标题、分类下拉、时间与正文" /></p>
 
 ## 运行与复现
 
