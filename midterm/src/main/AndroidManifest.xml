@@ -7,8 +7,8 @@
         android:enableOnBackInvokedCallback="false">
         <receiver android:name=".ReminderReceiver" android:exported="false" />
         <provider android:name=".NotePadProvider" android:authorities="edu.android.experiments.midterm.notes" android:exported="false" />
-        <activity android:name=".NoteEditor" android:exported="false" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".NotesList" android:exported="true">
+        <activity android:name=".NoteEditor" android:exported="false" android:windowSoftInputMode="adjustResize" android:screenOrientation="portrait" />
+        <activity android:name=".NotesList" android:exported="true" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
