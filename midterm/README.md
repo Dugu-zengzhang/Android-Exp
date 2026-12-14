@@ -84,7 +84,7 @@ values.add("%" + escaped + "%");
 
 ### 待办与提醒
 
-长按笔记选择“设为待办”后，条目右侧出现空心圆。点击空心圆弹出完成对话框（长按按钮 1.5 秒，进度条+震动），完成后待办进入“最近删除”。已完成待办在最近删除里可“取消完成”，取消后回到主页列表。完成对话框内可“设置提醒时间”，支持日期/时间、日循环/周循环/持续几天；到点发出通知，点击通知自动置顶该笔记。
+长按笔记选择“设为待办”后，条目右侧出现空心圆。点击空心圆弹出完成对话框（长按按钮 1.5 秒，进度条+震动），完成后待办进入“最近删除”。已完成待办在最近删除里可“取消完成”，取消后回到主页列表。完成对话框内可“设置提醒时间”，支持日期/时间、日循环/周循环/持续几天；到点发出通知，点击通知自动置顶该笔记。日期与时间选择器整体较高，因此放在可滚动区域内，取消/确定按钮固定在底部，窄屏上也能点到。
 
 <p align="center"><img src="../docs/screenshots/midterm/midterm-ext-todo.png" width="320" alt="待办完成对话框：长按完成、设置提醒时间" /></p>
 
@@ -125,7 +125,7 @@ try (OutputStream stream = getContentResolver().openOutputStream(data.getData(),
 
 返回时比较当前内容与进入页面或上次保存时的快照。有变动则提供“保存、放弃、继续编辑”三个选择。删除已保存笔记需要二次确认。草稿内容、当前笔记 URI 和分类写入 `onSaveInstanceState()`，供 Activity 重建恢复；这不是长期草稿备份，未保存内容不保证在强制结束后恢复。
 
-页面布局见 [note_editor.xml](src/main/res/layout/note_editor.xml) 和 [notes_list.xml](src/main/res/layout/notes_list.xml)。编辑器外层使用 ScrollView，标题下有主题色分割线，正文有独立输入区域；列表条目采用白色圆角背景，把正文摘要和较小字号的时间信息区分开。Android 15 的系统栏和键盘 inset 在 `NoteUi.insets()` 中按版本处理。
+页面布局见 [note_editor.xml](src/main/res/layout/note_editor.xml) 和 [notes_list.xml](src/main/res/layout/notes_list.xml)。编辑器外层使用 ScrollView，标题下有主题色分割线，正文有独立输入区域；列表条目采用白色圆角背景，把正文摘要和较小字号的时间信息区分开。Android 15 的系统栏和键盘 inset 在 `NoteUi.insets()` 中按版本处理。列表与编辑两个 Activity 在 AndroidManifest 中锁定竖屏；列表的“分类/查看”筛选栏在窄屏上缩小了字号并限制单行，避免文字折到第二行被裁切。
 
 <p align="center"><img src="../docs/screenshots/midterm/midterm-editor.png" width="320" alt="编辑页：标题、分类下拉、时间与正文" /></p>
 
@@ -157,4 +157,4 @@ try (OutputStream stream = getContentResolver().openOutputStream(data.getData(),
 | `itemUriCannotUpdateOtherNotesThroughOrSelection` | 对单条笔记 URI 附加含 `OR` 的条件，确认更新只影响目标记录，不改动第二条笔记 |
 | `listEditorSearchAndDraftRecreation` | 打开列表和编辑页，正文关键词筛选到一条记录；重建编辑 Activity 后标题和正文草稿保留；采集本报告中的三张截图 |
 
-本模块 APK 编译成功，Lint 为 0 个 error、23 个 warning；详细构建环境见 [验证记录](../docs/VERIFICATION.md)。当前没有在 Android 15 设备上实测系统栏行为，也没有自动操作系统导出选择器。上表的数据迁移测试验证的是升级函数与数据保留，不等同于已经完成从另一个包名的旧应用导入笔记。
+本模块 APK 编译成功，Lint 为 0 个 error、23 个 warning；详细构建环境见 [验证记录](../docs/VERIFICATION.md)。2026-12-14 在 Android 15 / API 35（MuMu，1080×1920，竖屏）上人工复核了列表、搜索、分类、待办与提醒、最近删除、主题色、批量管理和编辑器，本文截图均重新采集于该环境；系统栏/键盘适配细节和系统导出选择器仍未纳入自动仪器测试。上表的数据迁移测试验证的是升级函数与数据保留，不等同于已经完成从另一个包名的旧应用导入笔记。
