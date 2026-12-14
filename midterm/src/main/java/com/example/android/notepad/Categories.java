@@ -97,7 +97,10 @@ final class Categories {
     static ArrayAdapter<String> spinnerAdapter(Context context, List<String> items) {
         return new ArrayAdapter<String>(context, R.layout.item_category_spinner, items) {
             @Override public View getView(int position, View recycled, ViewGroup parent) {
-                return render(position, recycled, parent);
+                View row = render(position, recycled, parent);
+                // Selected view has little horizontal room: keep the icon only in the dropdown.
+                row.findViewById(R.id.cat_icon).setVisibility(View.GONE);
+                return row;
             }
             @Override public View getDropDownView(int position, View recycled, ViewGroup parent) {
                 return render(position, recycled, parent);

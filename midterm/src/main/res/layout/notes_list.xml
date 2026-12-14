@@ -10,11 +10,11 @@
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="一点一滴，将伟大记录进日常的缩影" android:textSize="13sp" android:textColor="#67736C" android:layout_marginBottom="16dp"/>
         <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="52dp" android:hint="@string/search_hint" android:inputType="text" android:singleLine="true" android:background="@drawable/card"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="分类：" android:textSize="14sp" android:textColor="#55635A"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="分类" android:textSize="13sp" android:textColor="#55635A" android:layout_marginEnd="2dp"/>
             <Spinner android:id="@+id/filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:spinnerMode="dropdown" android:contentDescription="分类筛选"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看：" android:textSize="14sp" android:textColor="#55635A"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看" android:textSize="13sp" android:textColor="#55635A" android:layout_marginEnd="2dp"/>
             <Spinner android:id="@+id/sort" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:entries="@array/sorts" android:spinnerMode="dropdown" android:contentDescription="排序方式"/>
-            <ImageButton android:id="@+id/sort_order" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_sort" android:tint="@color/header_text_color" android:background="@drawable/header_press" android:padding="8dp" android:scaleType="fitCenter" android:contentDescription="正序逆序"/>
+            <ImageButton android:id="@+id/sort_order" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_sort" android:tint="@color/header_text_color" android:background="@drawable/header_press" android:padding="8dp" android:scaleType="fitCenter" android:contentDescription="正序逆序"/>
         </LinearLayout>
         <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#67736C" android:paddingBottom="8dp"/>
         <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
