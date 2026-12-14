@@ -542,17 +542,56 @@ public class NotesList extends Activity {
         box.addView(tp);
         box.addView(repeat);
         box.addView(days);
-        new AlertDialog.Builder(this).setTitle("设置提醒时间").setView(box)
-                .setNegativeButton("取消", null)
-                .setPositiveButton("确定", (d, w) -> {
-                    Calendar cal = Calendar.getInstance();
-                    cal.set(dp.getYear(), dp.getMonth(), dp.getDayOfMonth(), tp.getHour(), tp.getMinute(), 0);
-                    long at = cal.getTimeInMillis();
-                    int rp = repeat.getSelectedItemPosition();
-                    int dy = 0;
-                    if (rp == 3) { try { dy = Integer.parseInt(days.getText().toString().trim()); } catch (NumberFormatException ignored) { } }
-                    scheduleReminder(noteId, at, rp, dy);
-                }).show();
+        // DatePicker + TimePicker together are taller than a phone screen: keep the
+        // pickers in a scrollable area and put 取消/确定 above the scroll so they stay
+        // reachable on any screen height.
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.addView(box);
+
+        LinearLayout buttonRow = new LinearLayout(this);
+        buttonRow.setOrientation(LinearLayout.HORIZONTAL);
+        buttonRow.setGravity(android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL);
+        Button cancel = new Button(this);
+        cancel.setText("取消");
+        cancel.setAllCaps(false);
+        cancel.setTextColor(0xFF236650);
+        cancel.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        Button ok = new Button(this);
+        ok.setText("确定");
+        ok.setAllCaps(false);
+        ok.setTextColor(0xFF236650);
+        ok.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        buttonRow.addView(cancel);
+        buttonRow.addView(ok);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setLayoutParams(new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+        root.addView(scroll, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(buttonRow);
+
+        android.app.AlertDialog dialog = new AlertDialog.Builder(this).setTitle("设置提醒时间").setView(root).create();
+        cancel.setOnClickListener(v -> dialog.dismiss());
+        ok.setOnClickListener(v -> {
+            Calendar cal = Calendar.getInstance();
+            cal.set(dp.getYear(), dp.getMonth(), dp.getDayOfMonth(), tp.getHour(), tp.getMinute(), 0);
+            long at = cal.getTimeInMillis();
+            int rp = repeat.getSelectedItemPosition();
+            int dy = 0;
+            if (rp == 3) { try { dy = Integer.parseInt(days.getText().toString().trim()); } catch (NumberFormatException ignored) { } }
+            scheduleReminder(noteId, at, rp, dy);
+            dialog.dismiss();
+        });
+        dialog.show();
+        android.view.Window window = dialog.getWindow();
+        if (window != null) {
+            int w = (int) (getResources().getDisplayMetrics().widthPixels * 0.92f);
+            int h = (int) (getResources().getDisplayMetrics().heightPixels * 0.85f);
+            window.setLayout(w, h);
+        }
     }
 
     private void scheduleReminder(long id, long at, int repeat, int days) {
@@ -847,17 +886,17 @@ public class NotesList extends Activity {
     private static final int[] THEME_ACCENT = {0xFF1E4437, 0xFF5B7F66, 0xFF4A6E8C, 0xFFA2687A, 0xFFA08856, 0xFF6F5FA0};
 
     private void showThemeDialog() {
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        int pad = (int) (8 * getResources().getDisplayMetrics().density);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.HORIZONTAL);
         box.setPadding(pad, pad, pad, pad);
-        int sw = (int) (48 * getResources().getDisplayMetrics().density);
-        int gap = (int) (12 * getResources().getDisplayMetrics().density);
+        int sw = (int) (36 * getResources().getDisplayMetrics().density);
+        int gap = (int) (8 * getResources().getDisplayMetrics().density);
         for (int i = 0; i < THEME_COLORS.length; i++) {
             final int index = i;
             View dot = new View(this);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(sw, sw);
-            lp.setMarginEnd(gap);
+            if (i < THEME_COLORS.length - 1) lp.setMarginEnd(gap);
             dot.setLayoutParams(lp);
             android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
             bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
