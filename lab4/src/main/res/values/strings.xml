@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实验4 · Intent</string>
+    <string name="home_title">Android Intent 实验</string>
+    <string name="home_intro">两个独立示例：系统照片选择器与隐式 Intent 工具箱。</string>
+    <string name="open_photo">实验一：Photo Picker 图片选择与预览</string>
+    <string name="open_toolbox">实验二：Intent 工具箱</string>
+
+    <string name="photo_title">实验一 · 图片选择</string>
+    <string name="photo_intro">点击下方按钮打开系统照片选择器，选择一张图片后返回本页预览；再次选择会更新预览内容。</string>
+    <string name="photo_empty">暂无图片</string>
+    <string name="photo_selected">已选图片</string>
+    <string name="photo_choose">选择图片</string>
+    <string name="photo_reselect">重新选择</string>
+    <string name="photo_preview">已选图片预览</string>
+    <string name="photo_error">图片加载失败，请重新选择。</string>
+
+    <string name="toolbox_title">实验二 · Intent 工具箱</string>
+    <string name="toolbox_intro">通过隐式 Intent 调用系统或其他应用。目标应用不存在时会给出提示。</string>
+    <string name="action_web">打开网页</string>
+    <string name="action_dial">打开拨号界面</string>
+    <string name="action_sms">编辑短信</string>
+    <string name="action_map">打开地图</string>
+    <string name="action_mail">编辑邮件</string>
+    <string name="action_share">分享文本</string>
+    <string name="action_settings">打开系统设置</string>
+    <string name="no_app">没有找到可以处理该操作的应用</string>
+</resources>
